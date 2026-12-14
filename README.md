@@ -144,7 +144,7 @@ Pull requests can get an inline review from Alibaba Open Code Review coordinated
 
 1. Push your changes and open the pull request as usual.
 2. Post a comment with `/ai-review` on the pull request. Each new commit needs a new `/ai-review` comment.
-3. Wait for the **AI review (approved by comment command)** workflow to finish. Findings are published as inline comments on changed lines, with a summary in the review body. Each approved run also creates an **AI review** check run on that commit, visible in the pull request Checks tab and in the workflow run summary (`in_progress`, then `success`, `neutral` when the API key is missing, or `failure`). If there are no actionable findings, the result appears in the check summary and the job summary.
+3. Wait for the **AI review (approved by comment command)** workflow to finish. Findings are published as inline comments on changed lines, with a summary in the review body. Each approved run also publishes an **AI review** status check on that commit (visible in the pull request Checks tab and usable as a required status check): it stays `pending` while the review runs and ends as `success` or `failure`. The full report summary appears in the workflow job summary; if there are no actionable findings, the status description says so.
 
 ### Good to know
 

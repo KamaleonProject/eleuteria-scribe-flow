@@ -135,3 +135,22 @@ Once done, you can do this:
 ## Backend Testing
 
 run tests with test coverage: `npm run test-backend`
+
+## AI pull request review
+
+Pull requests can get an inline review from Alibaba Open Code Review coordinated by OpenCode. Reviews never run automatically: a maintainer approves each run for the current commit with a comment.
+
+### How to run it
+
+1. Push your changes and open the pull request as usual.
+2. Post a comment with `/ai-review` on the pull request. Each new commit needs a new `/ai-review` comment.
+3. Wait for the **AI review (approved by comment command)** workflow to finish. Findings are published as inline comments on changed lines, with a summary in the review body. If there are no actionable findings, the result appears in the workflow job summary.
+
+### Good to know
+
+- Only repository owners, organization members, and collaborators can approve a review; `/ai-review` comments from other users are ignored.
+- It only reviews open pull requests whose branch belongs to this repository. Fork pull requests are refused so the API key is never exposed to untrusted code.
+- Approval is tied to a run: if the pull request head changes while the review is running, stale comments are not published.
+- The review reports only actionable correctness, security, or regression findings on changed lines. It never approves or blocks the pull request.
+- The callers live in `.github/workflows/ai-review.yml` and `.github/workflows/lint-workflows.yml`, and call the reusable workflows from `KamaleonProject/workflows@v1`. The `OPENCODE_API_KEY` secret is configured in this repository, so no extra setup is needed per pull request.
+- Workflow files are linted with actionlint by the **Lint workflows** check whenever `.github/workflows/**` changes.

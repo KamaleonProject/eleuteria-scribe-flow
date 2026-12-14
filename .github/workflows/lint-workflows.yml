@@ -1,0 +1,21 @@
+name: Lint workflows
+
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/**'
+  push:
+    branches:
+      - main
+    paths:
+      - '.github/workflows/**'
+
+permissions:
+  contents: read
+
+jobs:
+  lint:
+    name: Lint reusable workflows
+    permissions:
+      contents: read
+    uses: KamaleonProject/workflows/.github/workflows/lint-github-actions.yml@v1
